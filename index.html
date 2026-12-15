@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RELAY — триаж багов, обращений и релизов</title>
+<meta name="description" content="RELAY автоматически группирует обращения, назначает владельцев и контролирует SLA для продуктовых команд.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.className="js"</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="header__in">
+    <a class="brand" href="#" aria-label="RELAY">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 20V13.5A2.5 2.5 0 0 1 11.5 11H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="2.5" fill="currentColor"/></svg>
+      <span>RELAY</span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#features">Продукт</a><a href="#integrations">Интеграции</a><a href="#docs">Документация</a><a href="#pricing">Цены</a>
+    </nav>
+    <div class="header__actions">
+      <button class="search" id="openPalette" type="button" aria-label="Открыть поиск и команды">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="search__txt">Поиск</span><kbd>⌘K</kbd>
+      </button>
+      <a class="link-login" href="#" data-auth="login">Войти</a>
+      <a class="btn btn--primary btn--sm" href="#" data-auth="signup">Начать бесплатно</a>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="hero__grid" aria-hidden="true"></div>
+  <div class="hero__in">
+    <a class="announce rise" id="announce" style="--i:0" href="#">
+      <span class="mono">v2.4</span><i></i><span>Автоматический триаж инцидентов</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <h1 class="rise" style="--i:1">Меньше шума в очереди.<br>Больше времени на код.</h1>
+    <p class="lead rise" style="--i:2">RELAY группирует обращения, назначает владельцев по правилам команды и следит за SLA. Инженеры открывают только то, что требует решения.</p>
+    <div class="cta rise" style="--i:3">
+      <a class="btn btn--primary" href="#" data-auth="signup">Начать бесплатно</a>
+      <button class="btn btn--ghost" type="button" id="openPalette2">Открыть палитру команд<kbd>⌘K</kbd></button>
+    </div>
+
+    <div class="showcase rise" style="--i:4">
+      <div class="app" id="app">
+        <aside class="side">
+          <div class="ws"><span class="ws__logo">AT</span><div><b>Atlas Pay</b><small>Продуктовая команда</small></div></div>
+          <div class="tabs" role="tablist" aria-label="Разделы приложения">
+            <button class="tab is-on" role="tab" aria-selected="true" data-tab="inbox" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 9.5 4 3h8l2 6.5V13H2V9.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 9.5h3.5l1 1.5h3l1-1.5H14" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+              <span>Входящие</span><em class="count" id="openCount">4</em>
+            </button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="sla" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 13.5v-4M6.5 13.5v-8M10.5 13.5V8M14 13.5V3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <span>Аналитика SLA</span>
+            </button>
+            <button class="tab" role="tab" aria-selected="false" data-tab="rules" type="button">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 4h10M3 8h6M3 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="8" r="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+              <span>Правила авто-триажа</span>
+            </button>
+          </div>
+          <div class="side__foot"><span class="dot dot--ok"></span><span>Синхронизация активна</span></div>
+        </aside>
+
+        <div class="main">
+          <div class="topbar">
+            <span class="crumb" id="crumb">Входящие</span>
+            <span class="mono topbar__meta" id="topMeta">4 открыто · 1 с риском по SLA</span>
+          </div>
+
+          <div class="pane is-on" id="pane-inbox">
+            <ul class="list" id="ticketList"></ul>
+            <article class="detail" id="detail" aria-live="polite"></article>
+          </div>
+
+          <div class="pane" id="pane-sla">
+            <div class="stats" id="stats"></div>
+            <div class="chart">
+              <div class="chart__head"><b>Решено в срок, последние 7 дней</b><span class="mono">цель 95%</span></div>
+              <div class="bars" id="bars"></div>
+            </div>
+          </div>
+
+          <div class="pane" id="pane-rules">
+            <ul class="rules" id="rules"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="metrics reveal" aria-label="Инженерные метрики">
+  <div class="metrics__in">
+    <div class="metric"><b>&lt; 140 мс</b><span>среднее время триажа нового инцидента</span></div>
+    <div class="metric"><b>99.98%</b><span>доступность API и webhook-шлюза</span></div>
+    <div class="metric"><b>−64%</b><span>ручной рутины на дежурных инженерах</span></div>
+    <div class="metric"><b>0</b><span>потерянных критических SLA за квартал</span></div>
+  </div>
+</section>
+
+<section class="sec" id="features">
+  <div class="sec__in">
+    <header class="sec__head reveal">
+      <h2>Триаж от получения до закрытия</h2>
+      <p>Четыре механизма, на которых держится очередь без ручной сортировки. Каждый из них работает прямо здесь.</p>
+    </header>
+    <div class="bento">
+      <article class="card c7 reveal">
+        <h3>Движок правил авто-триажа</h3>
+        <p>Условие, получатель и действие в одной строке. Правило включается без деплоя и сразу пишет в журнал.</p>
+        <ul class="mrules" id="mrules"></ul>
+        <div class="mlog" id="mlog" aria-live="polite"></div>
+      </article>
+      <article class="card c5 reveal">
+        <h3>Контроль SLA в реальном времени</h3>
+        <p>Таймер идёт с момента получения. После порога эскалации тикет уходит дежурному.</p>
+        <div class="seg" id="slaSeg" role="group" aria-label="Приоритет"></div>
+        <div class="sla">
+          <div class="sla__time mono" id="slaTime"></div>
+          <div class="sla__bar"><i id="slaFill"></i><u id="slaMark"></u></div>
+          <dl class="kv" id="slaInfo"></dl>
+        </div>
+      </article>
+      <article class="card c5 reveal">
+        <h3>Дедупликация инцидентов</h3>
+        <p>Похожие обращения схлопываются в один корневой тикет, пока дежурный занят починкой.</p>
+        <div class="flow">
+          <div class="fbox"><span><b id="dupN">42</b> похожих обращений</span></div>
+          <div class="chips" id="chips"></div>
+          <div class="fnode" id="fnode"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 2v2.5M8 11.5V14M2 8h2.5M11.5 8H14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>RELAY Cluster</div>
+          <div class="fline"></div>
+          <div class="fbox"><span><b>1</b> корневой тикет</span><span class="mono" id="rootN">RLY-2481 · объединено 42</span></div>
+        </div>
+        <button class="btn btn--ghost btn--sm" id="simBtn" type="button">Симулировать всплеск</button>
+      </article>
+      <article class="card c7 reveal">
+        <h3>Скорость с клавиатуры</h3>
+        <p>Каждое действие над тикетом вызывается одной клавишей. Нажмите любую, чтобы увидеть результат.</p>
+        <div class="kb"><div class="kb__keys" id="kbKeys"></div><div class="kb__out" id="kbOut" aria-live="polite"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="integrations">
+  <div class="sec__in">
+    <header class="sec__head reveal">
+      <h2>Подключается к тому, что уже есть</h2>
+      <p>Тикеты, код и каналы связи остаются на своих местах. RELAY читает события и пишет обратно.</p>
+    </header>
+    <div class="filters reveal" id="intFilters" role="group" aria-label="Фильтр интеграций"></div>
+    <div class="igrid reveal" id="igrid"></div>
+    <div class="ipanel reveal" id="ipanel" aria-live="polite"></div>
+  </div>
+</section>
+<section class="sec" id="docs">
+  <div class="sec__in docs">
+    <div class="docs__text reveal">
+      <header class="sec__head">
+        <h2>Интеграция за 2 минуты</h2>
+        <p>CLI ставится одной командой, SDK для Node.js отправляет события из вашего кода, а правила лежат в репозитории как YAML и деплоятся из CI.</p>
+      </header>
+      <ol class="steps">
+        <li><span class="mono">01</span><div><b>Установка CLI</b><span class="d">Один пакет, авторизация через браузер.</span></div></li>
+        <li><span class="mono">02</span><div><b>Подключение webhook-ключа</b><span class="d">Ключ привязан к окружению и подписывает каждое событие.</span></div></li>
+        <li><span class="mono">03</span><div><b>Деплой правил из YAML</b><span class="d">Изменения правил проходят ревью как обычный код.</span></div></li>
+      </ol>
+    </div>
+    <div class="term reveal">
+      <div class="term__bar">
+        <div class="term__tabs" id="termTabs" role="tablist" aria-label="Примеры кода"></div>
+        <button class="copy" id="copyBtn" type="button"></button>
+      </div>
+      <pre><code id="termCode"></code></pre>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="pricing">
+  <div class="sec__in">
+    <header class="sec__head reveal">
+      <h2>Тарифы</h2>
+      <p>Платите за инженеров, которые работают в очереди. Обращения клиентов не тарифицируются по штукам.</p>
+    </header>
+    <div class="pcontrols reveal">
+      <div class="period" id="period" data-p="m" role="group" aria-label="Период оплаты">
+        <i></i>
+        <button type="button" data-p="m" aria-pressed="true">Ежемесячно</button>
+        <button type="button" data-p="y" aria-pressed="false">Ежегодно (−20%)</button>
+      </div>
+      <div class="slider">
+        <label for="seats">Размер команды</label>
+        <input type="range" id="seats" min="5" max="100" step="1" value="20">
+        <output class="mono" id="seatsOut" for="seats"></output>
+      </div>
+    </div>
+    <div class="plans reveal">
+      <div class="plan">
+        <div class="plan__h"><h3>Starter</h3><p>Для небольших команд, которые начинают с одной очереди.</p></div>
+        <div class="plan__price"><b>$0</b><span>навсегда</span></div>
+        <p class="plan__note mono">без карты</p>
+        <button class="btn btn--ghost" type="button" data-auth="signup" data-plan="Starter">Начать бесплатно</button>
+        <ul class="plan__list"><li>До 5 участников</li><li>1 000 обращений в месяц</li><li>Базовые правила триажа</li><li>GitHub и Slack</li></ul>
+      </div>
+      <div class="plan plan--pop">
+        <div class="plan__h"><h3>Team</h3><span class="badge mono">Популярный</span><p>Для команд с дежурствами и обязательствами по SLA.</p></div>
+        <div class="plan__price"><b id="teamPrice"></b><span>в месяц</span></div>
+        <p class="plan__note mono" id="teamNote"></p>
+        <button class="btn btn--primary" type="button" data-auth="signup" data-plan="Team · 14 дней бесплатно">Попробовать 14 дней</button>
+        <ul class="plan__list"><li>Безлимит правил триажа</li><li>SLA-мониторинг и эскалации</li><li>Все интеграции</li><li>100 000 обращений в месяц</li></ul>
+      </div>
+      <div class="plan">
+        <div class="plan__h"><h3>Enterprise</h3><p>Для организаций с требованиями к изоляции и аудиту.</p></div>
+        <div class="plan__price"><b>По запросу</b></div>
+        <p class="plan__note mono">годовой договор</p>
+        <button class="btn btn--ghost" type="button" data-demo>Связаться с инженером</button>
+        <ul class="plan__list"><li>SSO / SAML</li><li>Выделенный кластер</li><li>Кастомный SLA 99.99%</li><li>Аудит-логи</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="faq">
+  <div class="sec__in">
+    <header class="sec__head reveal"><h2>Вопросы инженеров</h2><p>Про данные, скорость, миграцию и лимиты.</p></header>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<section class="final reveal">
+  <div class="final__grid" aria-hidden="true"></div>
+  <div class="final__in">
+    <h2>Начните с одной очереди</h2>
+    <p>Подключите CLI, задеплойте первое правило и посмотрите, как меняется входящий поток.</p>
+    <div class="cta">
+      <button class="btn btn--primary" type="button" data-auth="signup">Создать рабочее пространство</button>
+      <button class="btn btn--ghost" type="button" id="openPalette3">Открыть палитру команд<kbd>⌘K</kbd></button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="footer__in">
+    <div class="footer__brand">
+      <a class="brand" href="#app" aria-label="RELAY">
+        <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><rect x="2" y="2" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.5"/><path d="M9 20V13.5A2.5 2.5 0 0 1 11.5 11H20" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="17.5" cy="17.5" r="2.5" fill="currentColor"/></svg>
+        <span>RELAY</span>
+      </a>
+      <p>Триаж багов, обращений и релизов для продуктовых команд.</p>
+      <button class="status" type="button" data-info="status"><span class="dot dot--ok"></span>Все системы работают · 99.98% uptime</button>
+    </div>
+    <nav class="fcol" aria-label="Продукт"><h4>Продукт</h4><a href="#features">Возможности</a><a href="#integrations">Интеграции</a><a href="#pricing">Тарифы</a></nav>
+    <nav class="fcol" aria-label="Разработчикам"><h4>Разработчикам</h4><a href="#docs">Документация</a><button type="button" data-info="api">Справочник API</button><a href="#faq">Вопросы и ответы</a></nav>
+    <nav class="fcol" aria-label="Компания"><h4>Компания</h4><button type="button" data-info="privacy">Политика конфиденциальности</button><button type="button" data-info="terms">Условия использования</button><button type="button" data-info="security">Безопасность</button></nav>
+  </div>
+  <div class="footer__bottom mono"><span>© 2026 RELAY</span><span>Сделано для дежурных инженеров</span></div>
+</footer>
+
+
+<div class="auth" id="auth" hidden>
+  <div class="pal__back" data-close-auth></div>
+  <div class="auth__box" role="dialog" aria-modal="true" aria-label="Доступ к RELAY">
+    <div class="seg" id="authTabs" role="tablist">
+      <button type="button" role="tab" data-mode="signup" class="is-on" aria-selected="true">Создать пространство</button>
+      <button type="button" role="tab" data-mode="login" aria-selected="false">Войти</button>
+    </div>
+    <p class="auth__plan mono" id="authPlan" hidden></p>
+    <form id="authForm" novalidate>
+      <label>Рабочий email<input type="email" name="email" placeholder="name@company.com" autocomplete="email"></label>
+      <label id="teamField">Название команды<input type="text" name="team" placeholder="Atlas Pay" autocomplete="organization"></label>
+      <label>Пароль<input type="password" name="password" placeholder="Минимум 8 символов" autocomplete="current-password"></label>
+      <button class="btn btn--primary" id="authSubmit" type="submit"><span class="spin" aria-hidden="true"></span><span id="authLabel">Создать пространство</span></button>
+      <p class="auth__msg" id="authMsg" role="status"></p>
+    </form>
+  </div>
+</div>
+<div class="auth" id="demo" hidden>
+  <div class="pal__back" data-close-modal></div>
+  <div class="auth__box" role="dialog" aria-modal="true" aria-labelledby="demoTitle">
+    <div class="info__head"><h3 id="demoTitle">Запрос демо Enterprise</h3><button class="x" type="button" data-close-modal aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <form id="demoForm" novalidate>
+      <label>Рабочий email<input type="email" name="email" placeholder="name@company.com" autocomplete="email"></label>
+      <label>Компания<input type="text" name="company" placeholder="Atlas Pay" autocomplete="organization"></label>
+      <label>Размер инженерной команды<select name="size"><option>100–250</option><option>250–1 000</option><option>Более 1 000</option></select></label>
+      <label>Что нужно настроить<textarea name="note" rows="3" placeholder="SSO через Okta, выделенный кластер в EU, миграция из Jira"></textarea></label>
+      <button class="btn btn--primary" id="demoSubmit" type="submit"><span class="spin" aria-hidden="true"></span><span>Запросить демо</span></button>
+      <p class="auth__msg" id="demoMsg" role="status"></p>
+    </form>
+  </div>
+</div>
+<div class="auth" id="info" hidden>
+  <div class="pal__back" data-close-modal></div>
+  <div class="auth__box" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+    <div class="info__head"><h3 id="infoTitle"></h3><button class="x" type="button" data-close-modal aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button></div>
+    <div class="infobody" id="infoBody"></div>
+  </div>
+</div>
+
+<div class="pal" id="palette" hidden>
+  <div class="pal__back" data-close></div>
+  <div class="pal__box" role="dialog" aria-modal="true" aria-label="Команды">
+    <div class="pal__input">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M10.5 10.5 14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      <input id="palInput" type="text" placeholder="Введите команду или название раздела" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="pal__list" id="palList" role="listbox"></ul>
+    <div class="pal__foot mono"><span>↑↓ выбор</span><span>Enter выполнить</span></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
